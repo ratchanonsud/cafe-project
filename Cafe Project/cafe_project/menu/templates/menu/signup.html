@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สมัครสมาชิก | Cafe Menu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f8f3ef, #efe3d7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .signup-card {
+            width: 100%;
+            max-width: 460px;
+            background: #ffffff;
+            border: none;
+            border-radius: 24px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+        }
+
+        .signup-header {
+            background: linear-gradient(135deg, #5c3d2e, #8b5e3c);
+            color: white;
+            padding: 32px 28px 24px;
+            text-align: center;
+        }
+
+        .signup-header h1 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .signup-header p {
+            margin: 10px 0 0;
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .signup-body {
+            padding: 28px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #4b3225;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            border-radius: 14px;
+            padding: 12px 14px;
+            border: 1px solid #d8c8bb;
+            box-shadow: none;
+        }
+
+        .form-control:focus {
+            border-color: #8b5e3c;
+            box-shadow: 0 0 0 0.2rem rgba(139, 94, 60, 0.15);
+        }
+
+        .help-text {
+            font-size: 0.88rem;
+            color: #6c757d;
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        .help-text ul {
+            padding-left: 18px;
+            margin-bottom: 0;
+        }
+
+        .btn-signup {
+            width: 100%;
+            border: none;
+            border-radius: 14px;
+            padding: 12px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #6f4e37, #a47148);
+            color: white;
+            transition: 0.2s ease;
+        }
+
+        .btn-signup:hover {
+            transform: translateY(-1px);
+            opacity: 0.96;
+        }
+
+        .bottom-text {
+            text-align: center;
+            margin-top: 18px;
+            color: #6c757d;
+        }
+
+        .bottom-text a {
+            color: #6f4e37;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .bottom-text a:hover {
+            text-decoration: underline;
+        }
+
+        .alert-danger {
+            border-radius: 14px;
+            font-size: 0.92rem;
+        }
+
+        .brand-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="signup-card">
+    <div class="signup-header">
+        <span class="brand-icon">☕</span>
+        <h1>สมัครสมาชิก</h1>
+        <p>สร้างบัญชีเพื่อใช้งานร้านคาเฟ่ของเรา</p>
+    </div>
+
+    <div class="signup-body">
+        {% if form.errors %}
+            <div class="alert alert-danger">
+                กรุณาตรวจสอบข้อมูลให้ถูกต้องอีกครั้ง
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label for="{{ form.username.id_for_label }}" class="form-label">ชื่อผู้ใช้</label>
+                {{ form.username }}
+                {% if form.username.errors %}
+                    <div class="text-danger small mt-1">{{ form.username.errors }}</div>
+                {% endif %}
+                <div class="help-text">
+                    ใช้ตัวอักษรภาษาอังกฤษ ตัวเลข และสัญลักษณ์ @ . + - _
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="{{ form.password1.id_for_label }}" class="form-label">รหัสผ่าน</label>
+                {{ form.password1 }}
+                {% if form.password1.errors %}
+                    <div class="text-danger small mt-1">{{ form.password1.errors }}</div>
+                {% endif %}
+                <div class="help-text">
+                    <ul>
+                        <li>รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร</li>
+                        <li>ไม่ควรตั้งคล้ายชื่อผู้ใช้</li>
+                        <li>ไม่ควรใช้รหัสผ่านที่เดาง่าย</li>
+                        <li>ไม่ควรเป็นตัวเลขทั้งหมด</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="{{ form.password2.id_for_label }}" class="form-label">ยืนยันรหัสผ่าน</label>
+                {{ form.password2 }}
+                {% if form.password2.errors %}
+                    <div class="text-danger small mt-1">{{ form.password2.errors }}</div>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="btn btn-signup">
+                สมัครสมาชิก
+            </button>
+        </form>
+
+        <div class="bottom-text">
+            มีบัญชีอยู่แล้ว?
+            <a href="{% url 'login' %}">เข้าสู่ระบบ</a>
+        </div>
+
+        <div class="bottom-text mt-2">
+            <a href="{% url 'home' %}">← กลับไปหน้าเมนู</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
